@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEBITE - Premium Web Design & Development</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Sora', system-ui, sans-serif;
+            transition: color 0.3s ease, background 0.3s ease, border 0.3s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.02em;
+        }
+
+        body {
+            background: #000;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #444;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #666;
+        }
+
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gradient-blue {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%);
+        }
+
+        .glass-effect {
+            background: #000;
+            backdrop-filter: blur(10px);
+            border: 1px solid #333;
+        }
+
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.98);
+            border-bottom: 1px solid #333;
+            backdrop-filter: blur(20px);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, #d1d5db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            filter: brightness(1.2);
+        }
+
+        .nav-links {
+            display: none;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links.show {
+            display: flex;
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        .nav-link {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+            border: none;
+            background: none;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #FFFFFF;
+        }
+
+        .trustpilot-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: 1.5rem;
+            padding-left: 1.5rem;
+            border-left: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .trustpilot-text {
+            color: #FFFFFF;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .trustpilot-badge .star {
+            color: #4ade80;
+            font-size: 0.875rem;
+        }
+
+        .trustpilot-badge .rating {
+            color: #4ade80;
+            font-size: 0.875rem;
+            font-weight: bold;
+        }
+
+        .menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        @media (min-width: 768px) {
+            .menu-btn {
+                display: none;
+            }
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 64px;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.98);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            z-index: 40;
+            max-height: calc(100vh - 64px);
+            overflow-y: auto;
+        }
+
+        .mobile-menu.show {
+            display: block;
+        }
+
+        .mobile-menu-content {
+            padding: 1rem;
+            space-y: 0.75rem;
+        }
+
+        .mobile-menu-link {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.75rem 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #ccc;
+            background: none;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .mobile-menu-link:hover {
+            color: #FFFFFF;
+            background: #000;
+        }
+
+        .mobile-menu-divider {
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding-top: 160px;
+            padding-bottom: 80px;
+            padding-left: 1rem;
+            padding-right: 1rem;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .hero-blob {
+            position: absolute;
+            top: 160px;
+            right: 0;
+            width: 384px;
+            height: 384px;
+            background: #FFFFFF;
+            border-radius: 50%;
+            filter: blur(96px);
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .hero-blob-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 384px;
+            height: 384px;
+            background: #FFFFFF;
+            border-radius: 50%;
+            filter: blur(96px);
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .hero-label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #FFFFFF;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border: 1px solid #444;
+            border-radius: 50px;
+            width: fit-content;
+            transition: all 0.3s ease;
+        }
+
+        .hero-label:hover {
+            border-color: #888;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .hero h1 {
+            font-size: 3.75rem;
+            line-height: 1.1;
+            color: #FFFFFF;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        @media (min-width: 640px) {
+            .hero h1 {
+                font-size: 4.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .hero h1 {
+                font-size: 5.5rem;
+            }
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #FFFFFF, #BBB);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            letter-spacing: -1.5px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: #bbb;
+            max-width: 50rem;
+            line-height: 1.8;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-top: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .hero-buttons {
+                flex-direction: row;
+            }
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #FFFFFF;
+            color: #000;
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #f0f0f0;
+            box-shadow: 0 15px 40px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-secondary {
+            border: 2px solid #FFFFFF;
+            color: #FFFFFF;
+            background: transparent;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #FFFFFF;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 1px solid #333;
+        }
+
+        .stat {
+            text-align: left;
+            transition: all 0.3s ease;
+        }
+
+        .stat:hover {
+            transform: translateX(10px);
+        }
+
+        .stat-number {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: -1px;
+        }
+
+        .stat-label {
+            color: #888;
+            margin-top: 0.75rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+
+        /* Sections */
+        section {
+            padding: 6rem 1rem;
+        }
+
+        section h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #FFFFFF;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        section h2::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #FFFFFF;
+            transition: width 0.3s ease;
+        }
+
+        section:hover h2::after {
+            width: 100px;
+        }
+
+        @media (min-width: 640px) {
+            section h2 {
+                font-size: 3.75rem;
+            }
+        }
+
+        .section-subtitle {
+            color: #888;
+            margin-bottom: 3rem;
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        #work {
+            background: #000;
+        }
+
+        #skills {
+            background: #000;
+        }
+
+        #services {
+            background: #000;
+        }
+
+        #case {
+            background: #000;
+        }
+
+        #reviews {
+            background: #000;
+        }
+
+        #world {
+            background: #000;
+        }
+
+        #pricing {
+            background: #000;
+        }
+
+        /* Cards */
+        .cards-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 1.5rem;
+            padding-bottom: 1rem;
+            scroll-behavior: smooth;
+        }
+
+        .card {
+            flex: 0 0 288px;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            scroll-snap-align: start;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.5s ease;
+            pointer-events: none;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            border-color: #555;
+            background: #222;
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            width: 3rem;
+            height: 3rem;
+            background: #333;
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: #FFFFFF;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .card-icon {
+            background: #444;
+            transform: scale(1.1);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #FFFFFF;
+            letter-spacing: -0.5px;
+        }
+
+        .card p {
+            color: #999;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-weight: 500;
+        }
+
+        .card-link {
+            display: flex;
+            align-items: center;
+            color: #FFFFFF;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .card-link::after {
+            content: "→";
+            margin-left: 0.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover .card-link::after {
+            transform: translateX(5px);
+        }
+
+        .card:hover .card-link {
+            color: #FFF;
+        }
+
+        /* Case Studies Card */
+        .case-card {
+            flex: 0 0 384px;
+        }
+
+        .case-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.25rem;
+            color: #FFFFFF;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .case-card-meta {
+            font-size: 0.85rem;
+            color: #777;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .case-card-details {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .case-card-detail {
+            font-size: 0.875rem;
+            color: #888;
+            margin-bottom: 0.5rem;
+        }
+
+        .case-card-detail strong {
+            color: #FFFFFF;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            padding: 1rem 0;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+
+        .metric {
+            text-align: center;
+            padding: 0.5rem 0;
+        }
+
+        .metric-value {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: -0.5px;
+        }
+
+        .metric-label {
+            font-size: 0.7rem;
+            color: #666;
+            margin-top: 0.35rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .case-card-description {
+            color: #888;
+            font-size: 0.875rem;
+        }
+
+        /* Review Card */
+        .review-card {
+            flex: 0 0 320px;
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .star {
+            color: #FFD700;
+            font-size: 1.125rem;
+            text-shadow: 0 0 2px rgba(255, 215, 0, 0.3);
+        }
+
+        .review-text {
+            color: #bbb;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+            font-size: 0.875rem;
+            font-style: italic;
+            letter-spacing: 0.3px;
+        }
+
+        .review-author {
+            border-top: 1px solid #333;
+            padding-top: 1rem;
+        }
+
+        .review-name {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: #FFFFFF;
+            font-size: 0.95rem;
+        }
+
+        .review-role {
+            color: #888;
+            font-size: 0.85rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .review-location {
+            color: #666;
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+        }
+
+        /* Pricing Cards */
+        .pricing-card {
+            flex: 0 0 320px;
+            padding: 2rem;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+            scroll-snap-align: start;
+            position: relative;
+        }
+
+        .pricing-card.standard {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+        }
+
+        .pricing-card.standard:hover {
+            border-color: #000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card.popular {
+            background: #FFFFFF;
+            border: 2px solid #000;
+            transform: scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        .pricing-card.popular:hover {
+            transform: scale(1.07);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .pricing-badge {
+            display: inline-block;
+            padding: 0.35rem 0.85rem;
+            background: #000;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            letter-spacing: 0.5px;
+        }
+
+        .pricing-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #000;
+            letter-spacing: -0.5px;
+        }
+
+        .pricing-subtitle {
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            color: #6B7280;
+            font-weight: 500;
+        }
+
+        .pricing-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+            color: #000;
+            letter-spacing: -1px;
+        }
+
+        .pricing-billing {
+            font-size: 0.85rem;
+            color: #9CA3AF;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.85rem;
+            font-size: 0.9rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .pricing-features li:before {
+            content: "✓";
+            color: #000;
+            font-weight: 800;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+        }
+
+        .pricing-btn {
+            width: 100%;
+            padding: 0.85rem;
+            border: none;
+            border-radius: 0.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #000;
+            color: #FFFFFF;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .pricing-card.standard .pricing-btn:hover {
+            background: #1F2937;
+            transform: translateY(-2px);
+        }
+
+        .pricing-card.popular .pricing-btn:hover {
+            background: #1F2937;
+            transform: translateY(-2px);
+        }
+
+        /* Trust Badges */
+        .trust-badges {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 5rem;
+            padding-top: 3rem;
+            border-top: 1px solid #333;
+        }
+
+        .badge {
+            padding: 2rem;
+            border-radius: 0.75rem;
+            background: #1a1a1a;
+            border: 2px solid #444;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .badge:hover {
+            border-color: #666;
+            background: #222;
+        }
+
+        .badge-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #FFFFFF;
+        }
+
+        .badge h3 {
+            font-size: 1.875rem;
+            color: #FFFFFF;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge p {
+            color: #bbb;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-subtitle {
+            color: #888;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+
+        .badge-btn {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: #FFFFFF;
+            color: #000;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .badge-btn:hover {
+            background: #f0f0f0;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 6rem 1rem;
+            background: #000;
+            border-top: 1px solid #333;
+            text-align: center;
+        }
+
+        .cta h2 {
+            margin-bottom: 1.5rem;
+            color: #FFFFFF;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .cta-text {
+            font-size: 1.25rem;
+            color: #bbb;
+            margin-bottom: 3rem;
+            font-weight: 400;
+            line-height: 1.8;
+            letter-spacing: 0.3px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            justify-content: center;
+        }
+
+        @media (min-width: 640px) {
+            .cta-buttons {
+                flex-direction: row;
+            }
+        }
+
+        /* Contact Section */
+        .contact {
+            background: #000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-blob {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 384px;
+            height: 384px;
+            background: #FFFFFF;
+            border-radius: 50%;
+            filter: blur(96px);
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .contact-content {
+            position: relative;
+            z-index: 10;
+        }
+
+        .contact h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-intro {
+            text-align: center;
+            font-size: 1.25rem;
+            color: #ccc;
+            max-width: 50rem;
+            margin: 0 auto 4rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-card {
+            padding: 2rem;
+            border-radius: 0.75rem;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .contact-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: #FFFFFF;
+            border-radius: 0.75rem 0.75rem 0 0;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .contact-card:hover::before {
+            opacity: 1;
+        }
+
+        .contact-card:hover {
+            border-color: #555;
+            background: #222;
+            transform: translateY(-5px);
+        }
+
+        .contact-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: #FFFFFF;
+            font-weight: 600;
+        }
+
+        .contact-card-text {
+            color: #888;
+            margin-bottom: 1rem;
+            font-size: 0.875rem;
+            line-height: 1.5;
+        }
+
+        .contact-card-value {
+            color: #FFFFFF;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #888;
+            padding: 3rem 1rem;
+            border-top: 1px solid #333;
+        }
+
+        .footer-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            border-bottom: 1px solid #333;
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-top {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .footer-top {
+                flex-direction: row;
+                align-items: center;
+            }
+        }
+
+        .footer-logo {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .footer-socials a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-socials a:hover {
+            color: #FFFFFF;
+        }
+
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            font-size: 0.875rem;
+            text-align: center;
+        }
+
+        @media (min-width: 640px) {
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .card {
+                flex: 0 0 calc(100vw - 2rem);
+            }
+
+            .case-card {
+                flex: 0 0 calc(100vw - 2rem);
+            }
+
+            .review-card {
+                flex: 0 0 calc(100vw - 2rem);
+            }
+
+            .pricing-card {
+                flex: 0 0 calc(100vw - 2rem);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">WEBITE</div>
+            <div class="nav-links" id="navLinks">
+                <button class="nav-link" onclick="scrollToSection('home')">Home</button>
+                <button class="nav-link" onclick="scrollToSection('work')">Work</button>
+                <button class="nav-link" onclick="scrollToSection('skills')">Skills</button>
+                <button class="nav-link" onclick="scrollToSection('services')">Services</button>
+                <button class="nav-link" onclick="scrollToSection('case')">Case Studies</button>
+                <button class="nav-link" onclick="scrollToSection('reviews')">Reviews</button>
+                <button class="nav-link" onclick="scrollToSection('world')">500+ Reviews</button>
+                <button class="nav-link" onclick="scrollToSection('pricing')">Pricing</button>
+                <button class="nav-link" onclick="scrollToSection('contact')">Contact</button>
+                <div class="trustpilot-badge">
+                    <span class="trustpilot-text">Trustpilot</span>
+                    <span class="star">★</span>
+                    <span class="rating">4.5</span>
+                </div>
+            </div>
+            <button class="menu-btn" id="menuBtn" onclick="toggleMenu()">☰</button>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobileMenu">
+            <div class="mobile-menu-content">
+                <button class="mobile-menu-link" onclick="scrollToSection('home')">Home</button>
+                <button class="mobile-menu-link" onclick="scrollToSection('work')">Work</button>
+                <button class="mobile-menu-link" onclick="scrollToSection('skills')">Skills</button>
+                <button class="mobile-menu-link" onclick="scrollToSection('services')">Services</button>
+                <button class="mobile-menu-link" onclick="scrollToSection('case')">Case Studies</button>
+                <button class="mobile-menu-link" onclick="scrollToSection('reviews')">Reviews</button>
+                <button class="mobile-menu-link" onclick="scrollToSection('world')">500+ Reviews</button>
+                <button class="mobile-menu-link" onclick="scrollToSection('pricing')">Pricing</button>
+                <button class="mobile-menu-link" onclick="scrollToSection('contact')">Contact</button>
+                <div class="mobile-menu-divider">
+                    <div class="trustpilot-badge" style="border: none; margin: 1rem 0 0 0; padding: 1rem 0 0 0;">
+                        <span class="trustpilot-text">Trustpilot</span>
+                        <span class="star">★</span>
+                        <span class="rating">4.5</span>
+                    </div>
+                    <p style="color: #777; font-size: 0.75rem; margin-top: 0.5rem;">500+ Verified Reviews</p>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-blob"></div>
+        <div class="hero-blob-bottom"></div>
+        
+        <div class="hero-container">
+            <div class="hero-content">
+                <p class="hero-label">Welcome to WEBITE</p>
+                <h1>Premium Web<br><span class="gradient-text">Design & Development</span></h1>
+                <p class="hero-subtitle">Beautiful websites that convert. Increase your revenue by <strong style="color: #FFFFFF;">200-300%</strong>.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="scrollToSection('services')">VIEW SERVICES →</button>
+                    <button class="btn btn-secondary" onclick="scrollToSection('contact')">START NOW</button>
+                </div>
+            </div>
+
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label">Happy Clients</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Projects</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Satisfied</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number" style="color: #4ade80;">★ 4.5</div>
+                    <div class="stat-label">TrustPilot Rating</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Builds -->
+    <section id="work">
+        <div class="section-container">
+            <h2>OUR BUILDS</h2>
+            <p class="section-subtitle">Drag right to see more →</p>
+            
+            <div class="cards-container hide-scrollbar" id="buildsContainer">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-utensils"></i></div>
+                    <h3>Restaurant</h3>
+                    <p>Reservation system</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">DEMO</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-stethoscope"></i></div>
+                    <h3>Healthcare</h3>
+                    <p>Patient portal</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">DEMO</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <h3>E-Commerce</h3>
+                    <p>Shopping platform</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">DEMO</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                    <h3>Fitness</h3>
+                    <p>Gym management</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">DEMO</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-scissors"></i></div>
+                    <h3>Salon</h3>
+                    <p>Booking system</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">DEMO</button>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-comments"></i></div>
+                    <h3>AI Chatbot</h3>
+                    <p>Customer support</p>
+                    <button class="btn btn-primary" style="margin-top: 1rem;">DEMO</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Skills -->
+    <section id="skills" style="background: #000;">
+        <div class="section-container">
+            <h2>MY SKILLS</h2>
+            <p class="section-subtitle">Drag right to see more →</p>
+            
+            <div class="cards-container hide-scrollbar">
+                <div class="card">
+                    <h3>UI/UX Design</h3>
+                    <p>Figma • Adobe XD</p>
+                </div>
+                <div class="card">
+                    <h3>React & Vue</h3>
+                    <p>React • Vue 3</p>
+                </div>
+                <div class="card">
+                    <h3>Glass Design</h3>
+                    <p>Glassmorphism</p>
+                </div>
+                <div class="card">
+                    <h3>Animations</h3>
+                    <p>GSAP</p>
+                </div>
+                <div class="card">
+                    <h3>Web Dev</h3>
+                    <p>HTML • CSS • JS</p>
+                </div>
+                <div class="card">
+                    <h3>Responsive</h3>
+                    <p>Mobile First</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- My Services -->
+    <section id="services">
+        <div class="section-container">
+            <h2>MY SERVICES</h2>
+            <p class="section-subtitle">Drag right to see more →</p>
+            
+            <div class="cards-container hide-scrollbar">
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-palette"></i></div>
+                    <h3>UI/UX Design</h3>
+                    <p>Beautiful interfaces designed for conversion</p>
+                    <a href="#" class="card-link">From your end →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-code"></i></div>
+                    <h3>Web Design</h3>
+                    <p>Stunning websites that wow clients</p>
+                    <a href="#" class="card-link">From your end →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-code"></i></div>
+                    <h3>Web Development</h3>
+                    <p>Fast and scalable applications</p>
+                    <a href="#" class="card-link">From your end →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-mobile-alt"></i></div>
+                    <h3>Mobile Responsive</h3>
+                    <p>Perfect on all devices</p>
+                    <a href="#" class="card-link">From your end →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-chart-bar"></i></div>
+                    <h3>SEO Optimization</h3>
+                    <p>Rank on Google search results</p>
+                    <a href="#" class="card-link">From your end →</a>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><i class="fas fa-shopping-cart"></i></div>
+                    <h3>E-Commerce</h3>
+                    <p>Complete online stores with payments</p>
+                    <a href="#" class="card-link">From your end →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section id="case">
+        <div class="section-container">
+            <h2>CASE STUDIES</h2>
+            <p class="section-subtitle">Drag right to see more →</p>
+            
+            <div class="cards-container hide-scrollbar">
+                <div class="card case-card">
+                    <h3>Premium Restaurant</h3>
+                    <p class="case-card-meta">Fine Dining</p>
+                    <div class="case-card-details">
+                        <div class="case-card-detail">Timeline: <strong>3 weeks</strong></div>
+                        <div class="case-card-detail">Budget: <strong>₹35K</strong></div>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-value">300%</div>
+                            <div class="metric-label">Bookings</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">50K+</div>
+                            <div class="metric-label">Visitors</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">45%</div>
+                            <div class="metric-label">Conversion</div>
+                        </div>
+                    </div>
+                    <p class="case-card-description">Created stunning website with reservation system. Bookings increased 300% in 2 months.</p>
+                </div>
+
+                <div class="card case-card">
+                    <h3>Dental Clinic</h3>
+                    <p class="case-card-meta">Healthcare</p>
+                    <div class="case-card-details">
+                        <div class="case-card-detail">Timeline: <strong>2 weeks</strong></div>
+                        <div class="case-card-detail">Budget: <strong>₹35K</strong></div>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-value">200%</div>
+                            <div class="metric-label">Inquiries</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">35K+</div>
+                            <div class="metric-label">Visitors</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">40%</div>
+                            <div class="metric-label">Appointments</div>
+                        </div>
+                    </div>
+                    <p class="case-card-description">Professional clinic website with booking system. Patient inquiries increased 200%.</p>
+                </div>
+
+                <div class="card case-card">
+                    <h3>AI Customer Agent</h3>
+                    <p class="case-card-meta">AI</p>
+                    <div class="case-card-details">
+                        <div class="case-card-detail">Timeline: <strong>4 weeks</strong></div>
+                        <div class="case-card-detail">Budget: <strong>₹75K</strong></div>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-value">85%</div>
+                            <div class="metric-label">Resolution</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">10K+</div>
+                            <div class="metric-label">Conversations</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">60%</div>
+                            <div class="metric-label">Cost Save</div>
+                        </div>
+                    </div>
+                    <p class="case-card-description">Intelligent AI chatbot using NLP. Handles 85% of queries, reduced costs by 60%.</p>
+                </div>
+
+                <div class="card case-card">
+                    <h3>SaaS Platform</h3>
+                    <p class="case-card-meta">Project Mgmt</p>
+                    <div class="case-card-details">
+                        <div class="case-card-detail">Timeline: <strong>6 weeks</strong></div>
+                        <div class="case-card-detail">Budget: <strong>₹80K</strong></div>
+                    </div>
+                    <div class="metrics">
+                        <div class="metric">
+                            <div class="metric-value">500+</div>
+                            <div class="metric-label">Users</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">₹5L+</div>
+                            <div class="metric-label">MRR</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">92%</div>
+                            <div class="metric-label">Retention</div>
+                        </div>
+                    </div>
+                    <p class="case-card-description">Complete SaaS with real-time collaboration. 500+ users, ₹5L+ MRR.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client Reviews -->
+    <section id="reviews">
+        <div class="section-container">
+            <h2>CLIENT REVIEWS</h2>
+            <p class="section-subtitle">Drag right to see more →</p>
+            
+            <div class="cards-container hide-scrollbar">
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">"300% increase in reservations! Stunning design, customers love it!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Rajesh Kumar</p>
+                        <p class="review-role">Restaurant Owner</p>
+                        <p class="review-location">Delhi, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">"Stunning design. Clinic saw 200% patient inquiries. Highly recommended!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Dr. Priya Sharma</p>
+                        <p class="review-role">Clinic Manager</p>
+                        <p class="review-location">Mumbai, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">"Amazing animations. E-commerce sales increased 250%!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Vikram Singh</p>
+                        <p class="review-role">E-commerce Founder</p>
+                        <p class="review-location">Bangalore, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">"Website looks premium. Brand perception improved. Stands out!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Sneha Patel</p>
+                        <p class="review-role">Salon Owner</p>
+                        <p class="review-location">Pune, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">"Smooth animations, modern design. Gym memberships increased 220%!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Arjun Patel</p>
+                        <p class="review-role">Gym Owner</p>
+                        <p class="review-location">Ahmedabad, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text">"Responsive, professional. Hotel bookings tripled in 6 months!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Rajiv Verma</p>
+                        <p class="review-role">Hotel Manager</p>
+                        <p class="review-location">Jaipur, India</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 500+ Reviews From World -->
+    <section id="world">
+        <div class="section-container">
+            <h2>500+ REVIEWS FROM WORLD</h2>
+            <p class="section-subtitle">Drag right to see more →</p>
+            
+            <div class="cards-container hide-scrollbar">
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text line-clamp-3">"Best web developer ever! My business transformed completely."</p>
+                    <div class="review-author">
+                        <p class="review-name">Ananya Singh</p>
+                        <p class="review-location">Delhi, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text line-clamp-3">"Professional, creative, and delivered on time!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Nikhil Verma</p>
+                        <p class="review-location">Mumbai, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text line-clamp-3">"Website traffic increased by 400%! Amazing work!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Priya Chatterjee</p>
+                        <p class="review-location">Kolkata, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text line-clamp-3">"The best investment for my startup!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Arjun Kapoor</p>
+                        <p class="review-location">Bangalore, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text line-clamp-3">"Outstanding design and development. Highly recommended!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Pooja Nair</p>
+                        <p class="review-location">Kochi, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text line-clamp-3">"Exceeded all expectations. Great communication!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Rohit Sharma</p>
+                        <p class="review-location">Hyderabad, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text line-clamp-3">"My sales increased within a month of launch!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Divya Gupta</p>
+                        <p class="review-location">Chennai, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text line-clamp-3">"Professional and affordable. Perfect combination!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Sanjay Mishra</p>
+                        <p class="review-location">Pune, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text line-clamp-3">"Top-quality work. Worth every rupee!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Neha Sharma</p>
+                        <p class="review-location">Lucknow, India</p>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="stars">
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                        <span class="star">★</span>
+                    </div>
+                    <p class="review-text line-clamp-3">"Best digital transformation partner!"</p>
+                    <div class="review-author">
+                        <p class="review-name">Arun Kumar</p>
+                        <p class="review-location">Chandigarh, India</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Trust Badges -->
+            <div class="trust-badges">
+                <div class="badge">
+                    <div class="badge-icon"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                    <h3>4.5/5</h3>
+                    <p style="font-weight: 600;">TrustPilot Rated</p>
+                    <p class="badge-subtitle">Based on 500+ verified reviews</p>
+                    <p style="font-size: 0.75rem; color: #888; font-weight: 600;">Verified by TrustPilot</p>
+                </div>
+
+                <div class="badge" style="border-color: rgba(74, 222, 128, 0.5);">
+                    <div class="badge-icon"><i class="fas fa-check-circle" style="font-size: 2.5rem;"></i></div>
+                    <h3 style="color: #4ade80;">500+</h3>
+                    <p style="font-weight: 600;">Verified Reviews</p>
+                    <p class="badge-subtitle">From 50+ countries worldwide</p>
+                    <a href="#" class="badge-btn" style="background: linear-gradient(135deg, #FFFFFF 0%, #E5E7EB 100%);">100% Authentic</a>
+                </div>
+
+                <div class="badge">
+                    <div class="badge-icon"><i class="fas fa-users" style="font-size: 2.5rem;"></i></div>
+                    <h3>50+</h3>
+                    <p style="font-weight: 600;">Countries</p>
+                    <p class="badge-subtitle">Global client network</p>
+                    <a href="#" class="badge-btn">Worldwide Services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+        <div class="section-container">
+            <h2 style="text-align: center;">CHOOSE YOUR PLAN</h2>
+            <p class="section-subtitle" style="text-align: center;">Drag right to see more →</p>
+            
+            <div class="cards-container hide-scrollbar">
+                <div class="pricing-card standard">
+                    <h3>ESSENTIAL</h3>
+                    <p class="pricing-subtitle">For startups</p>
+                    <div class="pricing-price">$180</div>
+                    <p class="pricing-billing">₹15,000 • One-time</p>
+                    <ul class="pricing-features">
+                        <li>5-7 Pages</li>
+                        <li>Mobile Responsive</li>
+                        <li>Basic SEO</li>
+                        <li>Contact Forms</li>
+                        <li>3 Months Support</li>
+                    </ul>
+                    <button class="pricing-btn">GET STARTED</button>
+                </div>
+
+                <div class="pricing-card popular">
+                    <div class="pricing-badge">70% CHOOSE THIS</div>
+                    <h3>PROFESSIONAL</h3>
+                    <p class="pricing-subtitle">For growth</p>
+                    <div class="pricing-price">$420</div>
+                    <p class="pricing-billing">₹35,000 + ₹3,000/mo • Monthly</p>
+                    <ul class="pricing-features">
+                        <li>10-15 Pages</li>
+                        <li>Liquid Glass Design</li>
+                        <li>Advanced Animations</li>
+                        <li>Advanced SEO</li>
+                        <li>Booking System</li>
+                    </ul>
+                    <button class="pricing-btn">GET STARTED</button>
+                </div>
+
+                <div class="pricing-card standard">
+                    <h3>ENTERPRISE</h3>
+                    <p class="pricing-subtitle">For rapid growth</p>
+                    <div class="pricing-price">$720</div>
+                    <p class="pricing-billing">₹60,000 + ₹5,000/mo • Monthly</p>
+                    <ul class="pricing-features">
+                        <li>20+ Pages</li>
+                        <li>Premium Design</li>
+                        <li>Premium Animations</li>
+                        <li>E-commerce Ready</li>
+                        <li>Dedicated Manager</li>
+                    </ul>
+                    <button class="pricing-btn">GET STARTED</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="section-container">
+            <h2>Ready to Transform Your Business?</h2>
+            <p class="cta-text">Join 50+ successful businesses that increased revenue by 200-300%.</p>
+            <div class="cta-buttons">
+                <a href="https://wa.me/919296311068" class="btn btn-primary">WHATSAPP</a>
+                <button class="btn btn-secondary">CALL NOW</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact">
+        <div class="contact-blob"></div>
+        
+        <div class="section-container contact-content" id="contact">
+            <h2 style="text-align: center;">Get in Touch</h2>
+            <p class="contact-intro">Let's create something extraordinary together.</p>
+            
+            <div class="contact-grid">
+                <a href="https://wa.me/919296311068" class="contact-card" style="text-decoration: none;">
+                    <h3>
+                        <span style="color: #4ade80; font-size: 1.25rem;"><i class="fas fa-comment"></i></span>
+                        WhatsApp
+                    </h3>
+                    <p class="contact-card-text">Quick communication</p>
+                    <p class="contact-card-value" style="color: #4ade80;">+91 9296311068</p>
+                </a>
+
+                <div class="contact-card">
+                    <h3>
+                        <span style="color: #FFFFFF; font-size: 1.25rem;"><i class="fas fa-map-marker-alt"></i></span>
+                        Location
+                    </h3>
+                    <p class="contact-card-text">Visit our office</p>
+                    <p class="contact-card-value">B3:737 ADANI HUB<br>BANGALORE, INDIA</p>
+                </div>
+
+                <div class="contact-card">
+                    <h3>
+                        <span style="color: #FFFFFF; font-size: 1.25rem;"><i class="fas fa-envelope"></i></span>
+                        Email
+                    </h3>
+                    <p class="contact-card-text">Professional inquiries</p>
+                    <p class="contact-card-value">hello@webite.dev</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-top">
+                <div class="footer-logo">WEBITE</div>
+                <div class="footer-socials">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>WEBITE - Premium Web Design & Development</p>
+            <p>Bangalore, India | +91 9296311068</p>
+            <p>© 2024 Webite. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const menuBtn = document.getElementById('menuBtn');
+            mobileMenu.classList.toggle('show');
+        }
+
+        function scrollToSection(id) {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.remove('show');
+            
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // Update active nav link on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const rect = section.getBoundingClientRect();
+                if (rect.top <= 100 && rect.bottom >= 100) {
+                    const navLinks = document.querySelectorAll('.nav-link');
+                    navLinks.forEach(link => link.classList.remove('active'));
+                    const activeLink = document.querySelector(`button[onclick="scrollToSection('${section.id}')"]`);
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
