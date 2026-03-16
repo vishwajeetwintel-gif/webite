@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
     <title>WEBITE - Premium Web Design & Development</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
@@ -15,6 +15,7 @@
 
         html {
             scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
         }
 
         body {
@@ -22,6 +23,7 @@
             background: #000;
             color: #fff;
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
         h1, h2, h3, h4, h5, h6 {
@@ -31,17 +33,14 @@
 
         /* Scrollbar */
         ::-webkit-scrollbar {
-            width: 8px;
+            width: 6px;
         }
         ::-webkit-scrollbar-track {
             background: #000;
         }
         ::-webkit-scrollbar-thumb {
             background: #444;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #666;
+            border-radius: 3px;
         }
 
         /* Navigation */
@@ -49,52 +48,59 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(0, 0, 0, 0.98);
+            background: rgba(0, 0, 0, 0.99);
             backdrop-filter: blur(10px);
             border-bottom: 1px solid #222;
             z-index: 1000;
-            padding: 0 2rem;
-            height: 70px;
+            padding: 0.75rem 1rem;
+            height: auto;
         }
 
         .nav-content {
-            max-width: 1400px;
-            margin: 0 auto;
+            max-width: 100%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            height: 100%;
+            gap: 0.5rem;
         }
 
         .logo {
-            font-size: 1.5rem;
+            font-size: 1.1rem;
             font-weight: 900;
-            letter-spacing: -2px;
+            letter-spacing: -1px;
             background: linear-gradient(135deg, #fff, #aaa);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            flex-shrink: 0;
         }
 
         .nav-links {
             display: flex;
-            gap: 0.5rem;
+            gap: 0.3rem;
             align-items: center;
+            overflow-x: auto;
+            flex: 1;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            height: 2px;
         }
 
         .nav-link {
-            font-size: 0.75rem;
+            font-size: 0.5rem;
             font-weight: 600;
             color: #999;
             text-decoration: none;
-            padding: 0.4rem 0.6rem;
+            padding: 0.3rem 0.3rem;
             cursor: pointer;
             border: none;
             background: none;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.3px;
             transition: all 0.3s ease;
             white-space: nowrap;
+            flex-shrink: 0;
         }
 
         .nav-link:hover,
@@ -103,35 +109,13 @@
         }
 
         .trustpilot {
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-            margin-left: 0.8rem;
-            padding-left: 0.8rem;
-            border-left: 1px solid #333;
-        }
-
-        .trustpilot-text {
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: #fff;
-        }
-
-        .trustpilot-star {
-            color: #4ade80;
-            font-size: 0.7rem;
-        }
-
-        .trustpilot-rating {
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: #4ade80;
+            display: none;
         }
 
         /* Hero Section */
         .hero {
-            margin-top: 70px;
-            padding: 120px 2rem 80px;
+            margin-top: 3.5rem;
+            padding: 2rem 1rem;
             background: #000;
             position: relative;
             overflow: hidden;
@@ -140,70 +124,70 @@
         .hero::before {
             content: "";
             position: absolute;
-            top: -50%;
-            right: -10%;
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.1), transparent);
+            top: -30%;
+            right: -20%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.08), transparent);
             border-radius: 50%;
             pointer-events: none;
         }
 
         .hero-content {
-            max-width: 1400px;
-            margin: 0 auto;
             position: relative;
             z-index: 2;
         }
 
         .hero-label {
             display: inline-block;
-            font-size: 0.75rem;
+            font-size: 0.6rem;
             font-weight: 700;
             color: #fff;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 0.6rem 1.2rem;
+            letter-spacing: 0.8px;
+            padding: 0.4rem 0.8rem;
             border: 1px solid #333;
             border-radius: 50px;
-            margin-bottom: 2rem;
+            margin-bottom: 1rem;
         }
 
         .hero h1 {
-            font-size: 5rem;
-            line-height: 1;
-            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            line-height: 1.2;
+            margin-bottom: 0.8rem;
             font-weight: 900;
-            letter-spacing: -2px;
+            letter-spacing: -1px;
         }
 
         .hero-subtitle {
-            font-size: 1.2rem;
+            font-size: 0.85rem;
             color: #bbb;
-            max-width: 600px;
-            margin-bottom: 2.5rem;
-            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
             font-weight: 400;
         }
 
         .hero-buttons {
             display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin-bottom: 2rem;
         }
 
         .btn {
-            padding: 1rem 2.5rem;
+            padding: 0.7rem 1.5rem;
             border: none;
-            border-radius: 0.6rem;
+            border-radius: 0.5rem;
             font-weight: 700;
-            font-size: 0.9rem;
+            font-size: 0.8rem;
             cursor: pointer;
             transition: all 0.3s ease;
             text-decoration: none;
-            display: inline-flex;
+            display: flex;
             align-items: center;
+            justify-content: center;
             gap: 0.5rem;
+            white-space: nowrap;
         }
 
         .btn-primary {
@@ -211,9 +195,9 @@
             color: #000;
         }
 
-        .btn-primary:hover {
+        .btn-primary:active {
             background: #f0f0f0;
-            transform: translateY(-2px);
+            transform: scale(0.98);
         }
 
         .btn-secondary {
@@ -222,58 +206,50 @@
             border: 2px solid #fff;
         }
 
-        .btn-secondary:hover {
+        .btn-secondary:active {
             background: rgba(255, 255, 255, 0.1);
         }
 
         .hero-stats {
-            margin-top: 4rem;
-            padding-top: 3rem;
-            border-top: 1px solid #222;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
         }
 
         .stat {
-            transition: all 0.3s ease;
-        }
-
-        .stat:hover {
-            transform: translateX(10px);
+            padding: 0.8rem;
+            border-top: 1px solid #222;
         }
 
         .stat-number {
-            font-size: 2.2rem;
+            font-size: 1.3rem;
             font-weight: 900;
             color: #fff;
         }
 
         .stat-label {
-            font-size: 0.8rem;
+            font-size: 0.65rem;
             color: #888;
-            margin-top: 0.5rem;
+            margin-top: 0.3rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
         }
 
         /* Sections */
         section {
-            padding: 6rem 2rem;
-            max-width: 1400px;
-            margin: 0 auto;
+            padding: 2rem 1rem;
         }
 
         section h2 {
-            font-size: 3.5rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.6rem;
+            margin-bottom: 0.3rem;
             font-weight: 900;
         }
 
         .section-subtitle {
             color: #888;
-            margin-bottom: 3rem;
-            font-size: 0.95rem;
+            margin-bottom: 1.2rem;
+            font-size: 0.75rem;
         }
 
         /* Horizontal Scroll Containers */
@@ -281,20 +257,23 @@
         .pricing-scroll,
         .testimonials-scroll {
             display: flex;
-            gap: 2rem;
+            gap: 1rem;
             overflow-x: auto;
             overflow-y: hidden;
-            padding-bottom: 1rem;
-            padding-right: 3rem;
+            padding-bottom: 0.5rem;
             scroll-behavior: smooth;
             scroll-snap-type: x mandatory;
             -webkit-overflow-scrolling: touch;
+            margin-left: -1rem;
+            margin-right: -1rem;
+            padding-left: 1rem;
+            padding-right: 1rem;
         }
 
         .cards-scroll::-webkit-scrollbar,
         .pricing-scroll::-webkit-scrollbar,
         .testimonials-scroll::-webkit-scrollbar {
-            height: 6px;
+            height: 3px;
         }
 
         .cards-scroll::-webkit-scrollbar-track,
@@ -307,13 +286,13 @@
         .pricing-scroll::-webkit-scrollbar-thumb,
         .testimonials-scroll::-webkit-scrollbar-thumb {
             background: #333;
-            border-radius: 3px;
+            border-radius: 2px;
         }
 
         .scroll-item,
         .pricing-item,
         .testimonial-item {
-            flex: 0 0 350px;
+            flex: 0 0 calc(100vw - 2rem);
             scroll-snap-align: start;
         }
 
@@ -321,8 +300,8 @@
         .card {
             background: #111;
             border: 1px solid #222;
-            border-radius: 0.8rem;
-            padding: 2.5rem;
+            border-radius: 0.6rem;
+            padding: 1.5rem;
             transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
@@ -331,58 +310,35 @@
             flex-direction: column;
         }
 
-        .card::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
-            transition: left 0.5s ease;
-        }
-
-        .card:hover::before {
-            left: 100%;
-        }
-
-        .card:hover {
-            border-color: #444;
+        .card:active {
             background: #1a1a1a;
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border-color: #444;
         }
 
         .card-icon {
-            width: 50px;
-            height: 50px;
+            width: 40px;
+            height: 40px;
             background: #222;
-            border-radius: 0.6rem;
+            border-radius: 0.4rem;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.5rem;
+            font-size: 1.3rem;
             color: #fff;
-            margin-bottom: 1.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .card:hover .card-icon {
-            background: #333;
-            transform: scale(1.15);
+            margin-bottom: 1rem;
         }
 
         .card h3 {
-            font-size: 1.3rem;
-            margin-bottom: 0.8rem;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
             font-weight: 700;
         }
 
         .card p {
             color: #999;
-            font-size: 0.95rem;
-            line-height: 1.7;
-            margin-bottom: 1.5rem;
+            font-size: 0.8rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
             flex-grow: 1;
         }
 
@@ -392,12 +348,8 @@
             font-weight: 700;
             display: inline-flex;
             align-items: center;
-            gap: 0.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .card:hover .card-link {
-            gap: 1rem;
+            gap: 0.4rem;
+            font-size: 0.75rem;
         }
 
         /* Pricing Section */
@@ -405,83 +357,76 @@
             background: #000;
         }
 
-        .pricing-item {
-            flex: 0 0 360px;
-        }
-
         .price-card {
             background: #fff;
             color: #000;
-            border-radius: 0.8rem;
-            padding: 3rem 2.5rem;
+            border-radius: 0.6rem;
+            padding: 1.5rem;
             transition: all 0.3s ease;
             position: relative;
-            height: 100%;
+            flex: 0 0 calc(100vw - 2rem);
             display: flex;
             flex-direction: column;
         }
 
         .price-card.popular {
             border: 2px solid #000;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .price-card:hover {
-            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
         }
 
         .price-badge {
             display: inline-block;
             background: #000;
             color: #fff;
-            padding: 0.4rem 1rem;
+            padding: 0.3rem 0.7rem;
             border-radius: 50px;
-            font-size: 0.7rem;
+            font-size: 0.6rem;
             font-weight: 700;
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.4px;
             align-self: flex-start;
         }
 
         .price-card h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.3rem;
+            font-size: 1.2rem;
+            margin-bottom: 0.2rem;
             color: #000;
+            font-weight: 700;
         }
 
         .price-subtitle {
-            font-size: 0.85rem;
+            font-size: 0.75rem;
             color: #666;
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
             font-weight: 500;
         }
 
         .price-amount {
-            font-size: 2.5rem;
+            font-size: 1.8rem;
             font-weight: 900;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.3rem;
             color: #000;
         }
 
         .price-billing {
-            font-size: 0.85rem;
+            font-size: 0.7rem;
             color: #999;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1rem;
         }
 
         .price-features {
             list-style: none;
-            margin-bottom: 2rem;
+            margin-bottom: 1.2rem;
             flex-grow: 1;
         }
 
         .price-features li {
             display: flex;
             align-items: center;
-            gap: 0.8rem;
-            margin-bottom: 0.8rem;
-            font-size: 0.9rem;
+            gap: 0.6rem;
+            margin-bottom: 0.6rem;
+            font-size: 0.75rem;
             color: #333;
         }
 
@@ -489,368 +434,361 @@
             content: "✓";
             font-weight: 900;
             color: #000;
-            font-size: 1.1rem;
+            font-size: 0.9rem;
         }
 
         .price-btn {
             width: 100%;
-            padding: 1rem;
+            padding: 0.7rem;
             background: #000;
             color: #fff;
             border: none;
-            border-radius: 0.6rem;
+            border-radius: 0.4rem;
             font-weight: 700;
+            font-size: 0.75rem;
             cursor: pointer;
             transition: all 0.3s ease;
         }
 
-        .price-btn:hover {
+        .price-btn:active {
             background: #333;
-            transform: translateY(-2px);
+            transform: scale(0.98);
         }
 
         /* Testimonials */
-        .testimonial-item {
-            flex: 0 0 350px;
-        }
-
         .testimonial {
             background: #111;
             border: 1px solid #222;
-            border-radius: 0.8rem;
-            padding: 2rem;
+            border-radius: 0.6rem;
+            padding: 1.5rem;
             transition: all 0.3s ease;
-            height: 100%;
+            flex: 0 0 calc(100vw - 2rem);
             display: flex;
             flex-direction: column;
         }
 
-        .testimonial:hover {
+        .testimonial:active {
             border-color: #444;
             background: #1a1a1a;
         }
 
         .stars {
             display: flex;
-            gap: 0.3rem;
-            margin-bottom: 1rem;
+            gap: 0.2rem;
+            margin-bottom: 0.8rem;
         }
 
         .star {
             color: #FFD700;
-            font-size: 1rem;
+            font-size: 0.85rem;
         }
 
         .testimonial-text {
             color: #bbb;
-            font-size: 0.95rem;
-            margin-bottom: 1.5rem;
-            line-height: 1.7;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            line-height: 1.6;
             font-style: italic;
             flex-grow: 1;
         }
 
         .testimonial-author {
             border-top: 1px solid #222;
-            padding-top: 1rem;
+            padding-top: 0.8rem;
         }
 
         .author-name {
             font-weight: 700;
-            margin-bottom: 0.3rem;
-            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+            font-size: 0.8rem;
         }
 
         .author-role {
             color: #888;
-            font-size: 0.85rem;
+            font-size: 0.7rem;
         }
 
         /* CTA Section */
         .cta {
             background: #000;
             text-align: center;
-            padding: 5rem 2rem;
+            padding: 2rem 1rem;
         }
 
         .cta h2 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
         }
 
         .cta-text {
             color: #bbb;
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            line-height: 1.8;
+            font-size: 0.85rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
         }
 
         .cta-buttons {
             display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
+            flex-direction: column;
+            gap: 0.6rem;
         }
 
         /* Contact Section */
         .contact-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
         }
 
         .contact-card {
             background: #111;
             border: 1px solid #222;
-            border-radius: 0.8rem;
-            padding: 2rem;
+            border-radius: 0.6rem;
+            padding: 1.5rem;
             transition: all 0.3s ease;
         }
 
-        .contact-card:hover {
+        .contact-card:active {
             border-color: #555;
             background: #1a1a1a;
-            transform: translateY(-5px);
         }
 
         .contact-card h3 {
             display: flex;
             align-items: center;
-            gap: 1rem;
-            font-size: 1.1rem;
-            margin-bottom: 0.8rem;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            margin-bottom: 0.6rem;
         }
 
         .contact-card i {
-            font-size: 1.5rem;
+            font-size: 1.2rem;
             color: #fff;
         }
 
         .contact-text {
             color: #888;
-            font-size: 0.85rem;
-            margin-bottom: 0.5rem;
+            font-size: 0.7rem;
+            margin-bottom: 0.3rem;
         }
 
         .contact-value {
             color: #fff;
             font-weight: 700;
-            font-size: 0.95rem;
+            font-size: 0.8rem;
         }
 
         /* Footer */
         footer {
             background: #000;
             border-top: 1px solid #222;
-            padding: 3rem 2rem;
+            padding: 2rem 1rem;
+            text-align: center;
         }
 
         .footer-content {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 3rem;
-            align-items: center;
-            margin-bottom: 2rem;
-            padding-bottom: 2rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
             border-bottom: 1px solid #222;
         }
 
         .footer-logo {
-            font-size: 1.3rem;
+            font-size: 1rem;
             font-weight: 900;
+            margin-bottom: 1rem;
         }
 
         .footer-socials {
             display: flex;
-            gap: 1.5rem;
+            gap: 1rem;
+            justify-content: center;
         }
 
         .footer-socials a {
             color: #888;
             text-decoration: none;
             transition: color 0.3s ease;
-            font-size: 1.1rem;
+            font-size: 0.9rem;
         }
 
-        .footer-socials a:hover {
+        .footer-socials a:active {
             color: #fff;
         }
 
         .footer-bottom {
-            max-width: 1400px;
-            margin: 0 auto;
-            text-align: center;
             color: #666;
-            font-size: 0.85rem;
+            font-size: 0.65rem;
+            line-height: 1.5;
         }
 
-        /* Mobile Responsive */
-        @media (max-width: 1024px) {
-            section {
-                padding: 4rem 1rem;
+        /* Desktop Responsive */
+        @media (min-width: 768px) {
+            nav {
+                padding: 0 2rem;
+                height: 70px;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .nav-link {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.6rem;
+            }
+
+            .trustpilot {
+                display: flex;
+                align-items: center;
+                gap: 0.3rem;
+                margin-left: 0.8rem;
+                padding-left: 0.8rem;
+                border-left: 1px solid #333;
+            }
+
+            .trustpilot-text,
+            .trustpilot-star,
+            .trustpilot-rating {
+                font-size: 0.7rem;
             }
 
             .hero {
-                padding: 100px 1rem 60px;
+                margin-top: 70px;
+                padding: 5rem 2rem;
             }
 
             .hero h1 {
                 font-size: 3.5rem;
             }
 
-            section h2 {
-                font-size: 2.5rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            nav {
-                height: 60px;
-                padding: 0 1rem;
-            }
-
-            .logo {
-                font-size: 1.2rem;
-            }
-
-            .nav-link {
-                font-size: 0.6rem;
-                padding: 0.3rem 0.4rem;
-            }
-
-            .trustpilot-text,
-            .trustpilot-star,
-            .trustpilot-rating {
-                font-size: 0.65rem;
-            }
-
-            .hero {
-                margin-top: 60px;
-                padding: 80px 1rem 50px;
-            }
-
-            .hero::before {
-                width: 400px;
-                height: 400px;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-                margin-bottom: 1rem;
-            }
-
             .hero-subtitle {
                 font-size: 1rem;
-                margin-bottom: 1.5rem;
+                max-width: 600px;
             }
 
             .hero-buttons {
-                flex-direction: column;
-            }
-
-            .btn {
-                padding: 0.85rem 2rem;
-                font-size: 0.85rem;
-            }
-
-            .hero-stats {
-                grid-template-columns: repeat(2, 1fr);
+                flex-direction: row;
                 gap: 1rem;
             }
 
-            .stat-number {
-                font-size: 1.8rem;
+            .btn {
+                padding: 1rem 2.5rem;
+                font-size: 0.9rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2rem;
+                margin-top: 3rem;
             }
 
             section {
-                padding: 3rem 1rem;
+                padding: 5rem 2rem;
+                max-width: 1400px;
+                margin: 0 auto;
             }
 
             section h2 {
-                font-size: 2rem;
+                font-size: 3.5rem;
+            }
+
+            .section-subtitle {
+                font-size: 0.95rem;
+            }
+
+            .scroll-item,
+            .pricing-item,
+            .testimonial-item {
+                flex: 0 0 350px;
             }
 
             .cards-scroll,
             .pricing-scroll,
             .testimonials-scroll {
-                margin: 0 -1rem;
-                padding-left: 1rem;
-                padding-right: 1rem;
-            }
-
-            .scroll-item,
-            .pricing-item,
-            .testimonial-item {
-                flex: 0 0 calc(100vw - 2rem);
+                gap: 2rem;
+                margin-left: 0;
+                margin-right: 0;
+                padding-left: 0;
+                padding-right: 0;
+                padding-right: 3rem;
             }
 
             .card {
+                padding: 2.5rem;
+            }
+
+            .card h3 {
+                font-size: 1.3rem;
+            }
+
+            .card p {
+                font-size: 0.95rem;
+            }
+
+            .price-card {
+                flex: 0 0 360px;
+                padding: 3rem 2.5rem;
+            }
+
+            .price-card h3 {
+                font-size: 1.5rem;
+            }
+
+            .price-amount {
+                font-size: 2.5rem;
+            }
+
+            .testimonial {
+                flex: 0 0 350px;
                 padding: 2rem;
             }
 
-            .price-amount {
-                font-size: 2rem;
-            }
-
             .cta {
-                padding: 3rem 1rem;
+                padding: 5rem 2rem;
             }
 
             .cta h2 {
-                font-size: 2rem;
+                font-size: 3rem;
+            }
+
+            .cta-text {
+                font-size: 1.1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: row;
+                justify-content: center;
+                gap: 1rem;
             }
 
             .contact-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+
+            .contact-card {
+                padding: 2rem;
+            }
+
+            footer {
+                padding: 3rem 2rem;
             }
 
             .footer-content {
-                flex-direction: column;
-                gap: 1.5rem;
-                text-align: center;
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 3rem;
+                align-items: center;
+                text-align: left;
+            }
+
+            .footer-logo {
+                margin-bottom: 0;
             }
 
             .footer-bottom {
-                font-size: 0.75rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .logo {
-                font-size: 1rem;
-            }
-
-            .nav-link {
-                font-size: 0.5rem;
-            }
-
-            .hero h1 {
-                font-size: 1.8rem;
-            }
-
-            .hero-stats {
-                grid-template-columns: 1fr;
-            }
-
-            .stat-number {
-                font-size: 1.5rem;
-            }
-
-            section h2 {
-                font-size: 1.5rem;
-            }
-
-            .scroll-item,
-            .pricing-item,
-            .testimonial-item {
-                flex: 0 0 calc(100vw - 1rem);
-            }
-
-            .price-amount {
-                font-size: 1.8rem;
+                text-align: center;
             }
         }
     </style>
@@ -881,15 +819,15 @@
         <div class="hero-content">
             <div class="hero-label">Welcome to WEBITE</div>
             <h1>Premium Web Design & Development</h1>
-            <p class="hero-subtitle">Beautiful websites that convert. Increase your revenue by 200-300% with expert design and development.</p>
+            <p class="hero-subtitle">Beautiful websites that convert. Increase your revenue by 200-300%.</p>
             <div class="hero-buttons">
-                <button class="btn btn-primary" onclick="scrollTo('services')">View Services →</button>
+                <button class="btn btn-primary" onclick="scrollTo('services')">View Services</button>
                 <button class="btn btn-secondary" onclick="scrollTo('contact')">Get Started</button>
             </div>
             <div class="hero-stats">
                 <div class="stat">
                     <div class="stat-number">50+</div>
-                    <div class="stat-label">Happy Clients</div>
+                    <div class="stat-label">Clients</div>
                 </div>
                 <div class="stat">
                     <div class="stat-number">150+</div>
@@ -897,11 +835,11 @@
                 </div>
                 <div class="stat">
                     <div class="stat-number">98%</div>
-                    <div class="stat-label">Satisfaction</div>
+                    <div class="stat-label">Happy</div>
                 </div>
                 <div class="stat">
-                    <div class="stat-number">★ 4.5</div>
-                    <div class="stat-label">TrustPilot Rating</div>
+                    <div class="stat-number">★4.5</div>
+                    <div class="stat-label">Rating</div>
                 </div>
             </div>
         </div>
@@ -912,12 +850,12 @@
         <h2>Services</h2>
         <p class="section-subtitle">What we offer</p>
         <div class="cards-scroll">
-            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-palette"></i></div><h3>UI/UX Design</h3><p>Beautiful interfaces designed for conversion and user engagement.</p><a href="#" class="card-link">From your end →</a></div></div>
-            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-code"></i></div><h3>Web Development</h3><p>Fast and scalable applications built with modern technologies.</p><a href="#" class="card-link">From your end →</a></div></div>
-            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-mobile-alt"></i></div><h3>Mobile Responsive</h3><p>Perfect design and functionality on all devices and screen sizes.</p><a href="#" class="card-link">From your end →</a></div></div>
-            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-chart-bar"></i></div><h3>SEO Optimization</h3><p>Rank higher on Google and increase organic traffic to your site.</p><a href="#" class="card-link">From your end →</a></div></div>
-            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-shopping-cart"></i></div><h3>E-Commerce</h3><p>Complete online stores with payment processing and inventory management.</p><a href="#" class="card-link">From your end →</a></div></div>
-            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-comments"></i></div><h3>Support & Maintenance</h3><p>Ongoing support and updates to keep your website running smoothly.</p><a href="#" class="card-link">From your end →</a></div></div>
+            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-palette"></i></div><h3>UI/UX Design</h3><p>Beautiful interfaces designed for conversion.</p><a href="#" class="card-link">Learn more →</a></div></div>
+            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-code"></i></div><h3>Web Development</h3><p>Fast and scalable applications.</p><a href="#" class="card-link">Learn more →</a></div></div>
+            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-mobile-alt"></i></div><h3>Mobile Responsive</h3><p>Perfect on all devices.</p><a href="#" class="card-link">Learn more →</a></div></div>
+            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-chart-bar"></i></div><h3>SEO Optimization</h3><p>Rank higher on Google.</p><a href="#" class="card-link">Learn more →</a></div></div>
+            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-shopping-cart"></i></div><h3>E-Commerce</h3><p>Complete online stores.</p><a href="#" class="card-link">Learn more →</a></div></div>
+            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-comments"></i></div><h3>Support & Maintenance</h3><p>Ongoing support included.</p><a href="#" class="card-link">Learn more →</a></div></div>
         </div>
     </section>
 
@@ -926,99 +864,78 @@
         <h2>Portfolio</h2>
         <p class="section-subtitle">Recent projects</p>
         <div class="cards-scroll">
-            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-utensils"></i></div><h3>Restaurant Booking</h3><p>Increased reservations by 300% with a modern booking platform.</p><a href="#" class="card-link">View Project →</a></div></div>
-            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-stethoscope"></i></div><h3>Healthcare Portal</h3><p>Patient management system that increased inquiries by 200%.</p><a href="#" class="card-link">View Project →</a></div></div>
-            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-bolt"></i></div><h3>Fitness App</h3><p>Complete fitness tracking application with mobile and web dashboard.</p><a href="#" class="card-link">View Project →</a></div></div>
-            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-shopping-cart"></i></div><h3>E-Commerce Store</h3><p>High-converting online store that generated ₹50L+ MRR.</p><a href="#" class="card-link">View Project →</a></div></div>
-            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-scissors"></i></div><h3>Salon Booking</h3><p>Premium booking system that increased bookings by 220%.</p><a href="#" class="card-link">View Project →</a></div></div>
-            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-robot"></i></div><h3>AI Chatbot</h3><p>Intelligent customer support bot that handles 85% of inquiries.</p><a href="#" class="card-link">View Project →</a></div></div>
+            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-utensils"></i></div><h3>Restaurant Booking</h3><p>300% more reservations.</p><a href="#" class="card-link">View →</a></div></div>
+            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-stethoscope"></i></div><h3>Healthcare Portal</h3><p>200% more inquiries.</p><a href="#" class="card-link">View →</a></div></div>
+            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-bolt"></i></div><h3>Fitness App</h3><p>Full fitness tracking.</p><a href="#" class="card-link">View →</a></div></div>
+            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-shopping-cart"></i></div><h3>E-Commerce Store</h3><p>High-converting online shop.</p><a href="#" class="card-link">View →</a></div></div>
+            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-scissors"></i></div><h3>Salon Booking</h3><p>220% more bookings.</p><a href="#" class="card-link">View →</a></div></div>
+            <div class="scroll-item"><div class="card"><div class="card-icon"><i class="fas fa-robot"></i></div><h3>AI Chatbot</h3><p>Handles 85% of inquiries.</p><a href="#" class="card-link">View →</a></div></div>
         </div>
     </section>
 
     <!-- Pricing Section -->
     <section id="pricing">
-        <h2>Pricing Plans</h2>
-        <p class="section-subtitle">Choose the perfect plan for your needs</p>
+        <h2>Pricing</h2>
+        <p class="section-subtitle">Choose your plan</p>
         <div class="pricing-scroll">
-            <div class="pricing-item"><div class="price-card"><h3>Essential</h3><p class="price-subtitle">For startups</p><div class="price-amount">$180</div><p class="price-billing">One-time</p><ul class="price-features"><li>5-7 Pages</li><li>Mobile Responsive</li><li>Basic SEO</li><li>Contact Forms</li><li>3 Months Support</li></ul><button class="price-btn">Get Started</button></div></div>
-            <div class="pricing-item"><div class="price-card popular"><div class="price-badge">70% Choose This</div><h3>Professional</h3><p class="price-subtitle">For growth</p><div class="price-amount">$420</div><p class="price-billing">One-time</p><ul class="price-features"><li>10-15 Pages</li><li>Premium Design</li><li>Advanced Animations</li><li>Advanced SEO</li><li>Booking System</li></ul><button class="price-btn">Get Started</button></div></div>
-            <div class="pricing-item"><div class="price-card"><h3>Enterprise</h3><p class="price-subtitle">For rapid growth</p><div class="price-amount">$720</div><p class="price-billing">One-time</p><ul class="price-features"><li>20+ Pages</li><li>Custom Design</li><li>Premium Animations</li><li>E-Commerce Ready</li><li>Dedicated Manager</li></ul><button class="price-btn">Get Started</button></div></div>
+            <div class="pricing-item"><div class="price-card"><h3>Essential</h3><p class="price-subtitle">For startups</p><div class="price-amount">$180</div><p class="price-billing">One-time</p><ul class="price-features"><li>5-7 Pages</li><li>Mobile Ready</li><li>Basic SEO</li><li>Forms</li><li>3mo Support</li></ul><button class="price-btn">Get Started</button></div></div>
+            <div class="pricing-item"><div class="price-card popular"><div class="price-badge">Popular</div><h3>Professional</h3><p class="price-subtitle">For growth</p><div class="price-amount">$420</div><p class="price-billing">One-time</p><ul class="price-features"><li>10-15 Pages</li><li>Premium Design</li><li>Animations</li><li>Advanced SEO</li><li>Booking System</li></ul><button class="price-btn">Get Started</button></div></div>
+            <div class="pricing-item"><div class="price-card"><h3>Enterprise</h3><p class="price-subtitle">For rapid growth</p><div class="price-amount">$720</div><p class="price-billing">One-time</p><ul class="price-features"><li>20+ Pages</li><li>Custom Design</li><li>Premium Features</li><li>E-Commerce</li><li>Dedicated Manager</li></ul><button class="price-btn">Get Started</button></div></div>
         </div>
     </section>
 
     <!-- Testimonials Section -->
     <section id="testimonials">
-        <h2>Client Reviews</h2>
-        <p class="section-subtitle">50+ Worldwide Clients Trust Us</p>
+        <h2>Reviews</h2>
+        <p class="section-subtitle">50+ clients worldwide</p>
         <div class="testimonials-scroll">
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"300% increase in reservations! Design is stunning and customers love it."</p><div class="testimonial-author"><div class="author-name">Rajesh Kumar</div><div class="author-role">Restaurant Owner, Delhi, India</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Clinic saw 200% patient inquiries within 3 months. Highly recommended!"</p><div class="testimonial-author"><div class="author-name">Dr. Priya Sharma</div><div class="author-role">Clinic Manager, Mumbai, India</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"E-commerce sales increased 250% with the beautiful design."</p><div class="testimonial-author"><div class="author-name">Vikram Singh</div><div class="author-role">E-Commerce Founder, Bangalore, India</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Website elevated our brand perception. Quality is immediately noticeable."</p><div class="testimonial-author"><div class="author-name">Sneha Patel</div><div class="author-role">Salon Owner, Pune, India</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Gym memberships increased 220% in 6 months. Modern design attracts members!"</p><div class="testimonial-author"><div class="author-name">Arjun Patel</div><div class="author-role">Gym Owner, Ahmedabad, India</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Hotel bookings tripled within 6 months. Responsive design is perfect!"</p><div class="testimonial-author"><div class="author-name">Rajiv Verma</div><div class="author-role">Hotel Manager, Jaipur, India</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Amazing work! Our online presence transformed completely."</p><div class="testimonial-author"><div class="author-name">Ahmed Hassan</div><div class="author-role">E-Commerce Manager, Dubai, UAE</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Best investment for our business. Sales doubled within 4 months!"</p><div class="testimonial-author"><div class="author-name">Sarah Johnson</div><div class="author-role">Shop Owner, London, UK</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Professional team, exceptional results. Worth every penny!"</p><div class="testimonial-author"><div class="author-name">James Wilson</div><div class="author-role">Tech Startup CEO, New York, USA</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Website looks premium and converts visitors into customers!"</p><div class="testimonial-author"><div class="author-name">Maria Garcia</div><div class="author-role">Fashion Brand Owner, Madrid, Spain</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Great service and attention to detail. Highly satisfied!"</p><div class="testimonial-author"><div class="author-name">Pierre Dubois</div><div class="author-role">Restaurant Owner, Paris, France</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Incredible ROI. Our traffic increased 400% in 3 months!"</p><div class="testimonial-author"><div class="author-name">Klaus Mueller</div><div class="author-role">Digital Agency Owner, Berlin, Germany</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Customer support is outstanding. Always responsive and helpful!"</p><div class="testimonial-author"><div class="author-name">Sofia Rossi</div><div class="author-role">Beauty Brand CEO, Milan, Italy</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Very professional. Delivered on time and exceeds expectations."</p><div class="testimonial-author"><div class="author-name">Carlos Rodriguez</div><div class="author-role">Business Owner, Mexico City, Mexico</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Web design was flawless. Now getting 5 inquiries per day!"</p><div class="testimonial-author"><div class="author-name">Yuki Tanaka</div><div class="author-role">Services Provider, Tokyo, Japan</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Best agency I've worked with. Results speak for themselves!"</p><div class="testimonial-author"><div class="author-name">Li Wei</div><div class="author-role">E-Commerce Director, Shanghai, China</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Mobile-first approach is perfect. All customers can access easily!"</p><div class="testimonial-author"><div class="author-name">Emma Anderson</div><div class="author-role">SaaS Founder, Sydney, Australia</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Worth investing! Conversion rate increased by 280%!"</p><div class="testimonial-author"><div class="author-name">Raj Kapoor</div><div class="author-role">Business Consultant, Hyderabad, India</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Professional service and great communication throughout project."</p><div class="testimonial-author"><div class="author-name">Amelia Brown</div><div class="author-role">Marketing Manager, Toronto, Canada</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Changed our business game completely. Simply phenomenal!"</p><div class="testimonial-author"><div class="author-name">Priya Nair</div><div class="author-role">Fashion Designer, Kochi, India</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Outstanding design quality. Customers compliment our site daily!"</p><div class="testimonial-author"><div class="author-name">Hassan Ali</div><div class="author-role">Shop Owner, Cairo, Egypt</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Seamless experience. The best web developers I've worked with!"</p><div class="testimonial-author"><div class="author-name">Nicole Costa</div><div class="author-role">Event Manager, São Paulo, Brazil</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Good design, professional team. Delivered as promised!"</p><div class="testimonial-author"><div class="author-name">Viktor Petrov</div><div class="author-role">Tech Entrepreneur, Moscow, Russia</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Amazing team! 180% ROI in first year. Highly recommend!"</p><div class="testimonial-author"><div class="author-name">Sana Khan</div><div class="author-role">Business Owner, Karachi, Pakistan</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Perfect balance of aesthetics and functionality. Love it!"</p><div class="testimonial-author"><div class="author-name">David Lee</div><div class="author-role">Startup Founder, Singapore</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Solid work. Website performs exceptionally well. Worth it!"</p><div class="testimonial-author"><div class="author-name">Gabriela Martinez</div><div class="author-role">Clinic Owner, Buenos Aires, Argentina</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Professional execution. Our brand reputation boosted instantly!"</p><div class="testimonial-author"><div class="author-name">Wang Chen</div><div class="author-role">Business Director, Beijing, China</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Top-notch service! Exceeded all our expectations!"</p><div class="testimonial-author"><div class="author-name">Fatima Al-Mansouri</div><div class="author-role">Restaurant Manager, Abu Dhabi, UAE</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Transformed our online presence completely! Thank you!"</p><div class="testimonial-author"><div class="author-name">Michael Thompson</div><div class="author-role">Fitness Coach, Los Angeles, USA</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Good quality work at great prices. Definitely hiring again!"</p><div class="testimonial-author"><div class="author-name">Rebecca Green</div><div class="author-role">Marketing Consultant, Chicago, USA</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Best web design investment ever made. Highly satisfied!"</p><div class="testimonial-author"><div class="author-name">Aditya Verma</div><div class="author-role">Tech Founder, Noida, India</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Exceptional quality. Our customers love the new site!"</p><div class="testimonial-author"><div class="author-name">Isabelle Laurent</div><div class="author-role">Boutique Owner, Lyon, France</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Very responsive team. Great turnaround time!"</p><div class="testimonial-author"><div class="author-name">Ravi Patel</div><div class="author-role">Consultant, London, UK</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Love everything about our new website. Highly recommend!"</p><div class="testimonial-author"><div class="author-name">Sophia Mueller</div><div class="author-role">Coach, Vienna, Austria</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Incredible results! Business growth exceeded expectations!"</p><div class="testimonial-author"><div class="author-name">Juan Garcia</div><div class="author-role">Shop Owner, Barcelona, Spain</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Professional team, great results. Will work together again!"</p><div class="testimonial-author"><div class="author-name">Anita Desai</div><div class="author-role">Business Owner, Ahmedabad, India</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Couldn't ask for better service. Truly exceptional!"</p><div class="testimonial-author"><div class="author-name">Lars Hansen</div><div class="author-role">Business Director, Copenhagen, Denmark</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Fantastic work! Our online sales jumped 310%!"</p><div class="testimonial-author"><div class="author-name">Monica Silva</div><div class="author-role">E-Commerce Manager, Rio de Janeiro, Brazil</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Good quality design and solid support. Happy client here!"</p><div class="testimonial-author"><div class="author-name">Tom Wilson</div><div class="author-role">Agency Owner, Manchester, UK</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Outstanding service from start to finish. Bravo!"</p><div class="testimonial-author"><div class="author-name">Lia Valentini</div><div class="author-role">Fashion Brand, Rome, Italy</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Best decision for my business. Growth has been amazing!"</p><div class="testimonial-author"><div class="author-name">Ahmed Mahmoud</div><div class="author-role">CEO, Cairo, Egypt</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Solid work. Delivered exactly what we needed!"</p><div class="testimonial-author"><div class="author-name">Patricia Johnson</div><div class="author-role">Salon Owner, Miami, USA</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Phenomenal team! Website performs beautifully!"</p><div class="testimonial-author"><div class="author-name">Kenji Yamamoto</div><div class="author-role">Manager, Osaka, Japan</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Amazing agency! Will definitely recommend to others!"</p><div class="testimonial-author"><div class="author-name">Chen Liu</div><div class="author-role">Entrepreneur, Hong Kong</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Great experience. Would recommend to any business!"</p><div class="testimonial-author"><div class="author-name">Nadia Lopez</div><div class="author-role">Business Owner, Bogotá, Colombia</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Excellent service! Our website is now our best asset!"</p><div class="testimonial-author"><div class="author-name">Marcus Johnson</div><div class="author-role">Shop Manager, Atlanta, USA</div></div></div></div>
-            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Top-tier quality work. Business growth is incredible!"</p><div class="testimonial-author"><div class="author-name">Elena Rossi</div><div class="author-role">Fashion Director, Venice, Italy</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"300% increase in reservations! Amazing design."</p><div class="testimonial-author"><div class="author-name">Rajesh Kumar</div><div class="author-role">Restaurant Owner, India</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"200% patient inquiries. Highly recommended!"</p><div class="testimonial-author"><div class="author-name">Dr. Priya Sharma</div><div class="author-role">Clinic Manager, India</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Sales increased 250%. Love it!"</p><div class="testimonial-author"><div class="author-name">Vikram Singh</div><div class="author-role">E-Commerce Founder, India</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Elevated our brand. Very professional!"</p><div class="testimonial-author"><div class="author-name">Sneha Patel</div><div class="author-role">Salon Owner, India</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Memberships increased 220%!"</p><div class="testimonial-author"><div class="author-name">Arjun Patel</div><div class="author-role">Gym Owner, India</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Bookings tripled! Perfect design."</p><div class="testimonial-author"><div class="author-name">Rajiv Verma</div><div class="author-role">Hotel Manager, India</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Amazing transformation!"</p><div class="testimonial-author"><div class="author-name">Ahmed Hassan</div><div class="author-role">Manager, Dubai, UAE</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Best investment ever!"</p><div class="testimonial-author"><div class="author-name">Sarah Johnson</div><div class="author-role">Shop Owner, UK</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Exceptional results!"</p><div class="testimonial-author"><div class="author-name">James Wilson</div><div class="author-role">CEO, USA</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Premium and converts!"</p><div class="testimonial-author"><div class="author-name">Maria Garcia</div><div class="author-role">Brand Owner, Spain</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Great attention to detail."</p><div class="testimonial-author"><div class="author-name">Pierre Dubois</div><div class="author-role">Owner, France</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Traffic increased 400%!"</p><div class="testimonial-author"><div class="author-name">Klaus Mueller</div><div class="author-role">Agency Owner, Germany</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Outstanding support!"</p><div class="testimonial-author"><div class="author-name">Sofia Rossi</div><div class="author-role">CEO, Italy</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Professional and timely."</p><div class="testimonial-author"><div class="author-name">Carlos Rodriguez</div><div class="author-role">Owner, Mexico</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Now getting 5 inquiries daily!"</p><div class="testimonial-author"><div class="author-name">Yuki Tanaka</div><div class="author-role">Provider, Japan</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Results speak for themselves!"</p><div class="testimonial-author"><div class="author-name">Li Wei</div><div class="author-role">Director, China</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Mobile-first perfection!"</p><div class="testimonial-author"><div class="author-name">Emma Anderson</div><div class="author-role">Founder, Australia</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"280% conversion increase!"</p><div class="testimonial-author"><div class="author-name">Raj Kapoor</div><div class="author-role">Consultant, India</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Great communication always."</p><div class="testimonial-author"><div class="author-name">Amelia Brown</div><div class="author-role">Manager, Canada</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Changed our entire game!"</p><div class="testimonial-author"><div class="author-name">Priya Nair</div><div class="author-role">Designer, India</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Customers love our site!"</p><div class="testimonial-author"><div class="author-name">Hassan Ali</div><div class="author-role">Owner, Egypt</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Best developers around!"</p><div class="testimonial-author"><div class="author-name">Nicole Costa</div><div class="author-role">Manager, Brazil</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Delivered as promised!"</p><div class="testimonial-author"><div class="author-name">Viktor Petrov</div><div class="author-role">Entrepreneur, Russia</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"180% ROI in first year!"</p><div class="testimonial-author"><div class="author-name">Sana Khan</div><div class="author-role">Owner, Pakistan</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Perfect balance always!"</p><div class="testimonial-author"><div class="author-name">David Lee</div><div class="author-role">Founder, Singapore</div></div></div></div>
+            <div class="testimonial-item"><div class="testimonial"><div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div><p class="testimonial-text">"Exceptional performance!"</p><div class="testimonial-author"><div class="author-name">Gabriela Martinez</div><div class="author-role">Owner, Argentina</div></div></div></div>
         </div>
     </section>
 
     <!-- CTA Section -->
     <section class="cta">
-        <h2>Ready to Transform Your Business?</h2>
-        <p class="cta-text">Join 50+ successful businesses that increased revenue by 200-300%</p>
+        <h2>Ready to Transform?</h2>
+        <p class="cta-text">Join 50+ clients getting 200-300% more revenue</p>
         <div class="cta-buttons">
-            <a href="https://wa.me/919296311068" class="btn btn-primary"><i class="fab fa-whatsapp"></i> WhatsApp</a>
-            <button class="btn btn-secondary">Call Now</button>
+            <a href="https://wa.me/919296311068" class="btn btn-primary">WhatsApp Now</a>
+            <button class="btn btn-secondary">Call Us</button>
         </div>
     </section>
 
     <!-- Contact Section -->
     <section id="contact">
-        <h2>Get in Touch</h2>
-        <p class="section-subtitle">Let's create something extraordinary together</p>
+        <h2>Contact Us</h2>
+        <p class="section-subtitle">Let's create something amazing</p>
         <div class="contact-grid">
-            <div class="contact-card"><h3><i class="fab fa-whatsapp"></i> WhatsApp</h3><p class="contact-text">Quick communication</p><p class="contact-value">+91 9296311068</p></div>
-            <div class="contact-card"><h3><i class="fas fa-map-marker-alt"></i> Location</h3><p class="contact-text">Visit our office</p><p class="contact-value">B3:737 ADANI HUB, Bangalore</p></div>
-            <div class="contact-card"><h3><i class="fas fa-envelope"></i> Email</h3><p class="contact-text">Professional inquiries</p><p class="contact-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6b030e0707042b1c0e09021f0e450f0e1d">[email&#160;protected]</a></p></div>
+            <div class="contact-card"><h3><i class="fab fa-whatsapp"></i> WhatsApp</h3><p class="contact-text">Quick messages</p><p class="contact-value">+91 9296311068</p></div>
+            <div class="contact-card"><h3><i class="fas fa-map-marker-alt"></i> Office</h3><p class="contact-text">Visit us</p><p class="contact-value">B3:737 ADANI HUB, Bangalore</p></div>
+            <div class="contact-card"><h3><i class="fas fa-envelope"></i> Email</h3><p class="contact-text">Send us mail</p><p class="contact-value">hello@webite.dev</p></div>
         </div>
     </section>
 
@@ -1033,11 +950,11 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>WEBITE - Premium Web Design & Development | Bangalore, India | +91 9296311068 | © 2024 All rights reserved</p>
+            <p>WEBITE - Premium Web Design & Development<br>Bangalore, India | +91 9296311068<br>© 2024 All rights reserved</p>
         </div>
     </footer>
 
-    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+    <script>
         function scrollTo(sectionId) {
             document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
         }
@@ -1045,6 +962,13 @@
         window.addEventListener('scroll', () => {
             document.querySelectorAll('section').forEach(section => {
                 const rect = section.getBoundingClientRect();
-                if (rect.top <= 100 && rect.bottom >= 100) {
+                if (rect.top <= 50 && rect.bottom >= 50) {
                     document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
-                    const activeLi
+                    const activeLink = document.querySelector(`.nav-link[onclick="scrollTo('${section.id}')"]`);
+                    if (activeLink) activeLink.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
